@@ -16,3 +16,13 @@ keywords:
   - video
   - audio
   - ai agents
+references:
+  - type: data
+    title: "GuavaDoctor Media Diagnostics Dataset"
+    authors:
+      - name: "ShinyGuava"
+        website: "https://shinyguava.com/"
+    year: 2026
+    license: CC-BY-4.0
+    url: "https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics"
+    commit: "68742a97fc97be20bfd9767db9a1e1f4a94a02a3"

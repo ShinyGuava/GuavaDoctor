@@ -7,6 +7,9 @@
   "access_right": "open",
   "license": "Apache-2.0",
   "language": "eng",
-  "related_identifiers": [{ "identifier": "https://github.com/ShinyGuava/GuavaDoctor", "relation": "isSupplementTo", "scheme": "url" }],
+  "related_identifiers": [
+    { "identifier": "https://github.com/ShinyGuava/GuavaDoctor", "relation": "isSupplementTo", "scheme": "url" },
+    { "identifier": "https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics", "relation": "isSupplementedBy", "resource_type": "dataset", "scheme": "url" }
+  ],
   "keywords": ["ffmpeg", "media diagnostics", "video", "audio", "loudness", "ai agents"]
 }

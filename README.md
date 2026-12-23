@@ -1,5 +1,7 @@
 # GuavaDoctor
 
+[![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics)
+
 **Let your AI agent verify the video it just made.**
 
 GuavaDoctor checks a local video or audio file and reports what it measured: black, frozen and silent
@@ -155,7 +157,12 @@ The report format is defined in [`schema/report.schema.json`](schema/report.sche
 
 ## Dataset and evaluation
 
-The [`dataset`](dataset) folder holds the ground truth and generator for 20 synthetic samples with known events.
+The [GuavaDoctor Media Diagnostics Dataset](https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics)
+on Hugging Face contains 20 original synthetic media samples: 16 videos and 4 audio files. It includes annotations of the
+planted media problems and a script that regenerates the samples. The media and annotations are licensed under CC BY 4.0,
+and the generator script under Apache-2.0. GuavaDoctor does not need the dataset to run.
+
+The [`dataset`](dataset) folder in this repository holds the same annotations and generator, without the media files.
 [`evaluation/results.json`](evaluation/results.json) holds the measured results. To reproduce them after installing:
 
 ```powershell

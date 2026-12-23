@@ -52,7 +52,7 @@ each have their own status, and a requirement that could not be verified is `unk
 
 ## 3. Evaluation
 
-**Data.** The GuavaDoctor Media Diagnostics Dataset has 16 video and 4 audio files, about 8 to 10 s long before one was
+**Data.** The GuavaDoctor Media Diagnostics Dataset [4] has 16 video and 4 audio files, about 8 to 10 s long before one was
 deliberately truncated. They were generated from a moving test pattern and mathematical tones. The ground truth comes
 from the construction parameters. The dataset includes a control sample, planted segments in the middle and at the end,
 a rotated file, a truncated file, files that violate example requirements, and reference tones.
@@ -102,7 +102,9 @@ was reported for the truncated file and for no other. All 20 files were unchange
 
 ## 5. Availability
 
-The source code is at https://github.com/ShinyGuava/GuavaDoctor and is licensed under Apache-2.0. The dataset media and annotations are licensed under CC BY 4.0, and the
+The source code is at https://github.com/ShinyGuava/GuavaDoctor and is licensed under Apache-2.0. The dataset is
+published at https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics. Its media and
+annotations are licensed under CC BY 4.0, and the
 generator is included. After installing GuavaDoctor, run `python dataset/generate_dataset.py` and
 `python scripts/evaluate_dataset.py` to repeat the evaluation.
 
@@ -112,3 +114,5 @@ generator is included. After installing GuavaDoctor, run `python dataset/generat
 2. ITU-R. Recommendation BS.1770: Algorithms to measure audio programme loudness and true-peak audio level.
    https://www.itu.int/rec/R-REC-BS.1770
 3. EBU. R 128: Loudness normalisation and permitted maximum level of audio signals. https://tech.ebu.ch/publications/r128
+4. ShinyGuava (2026). GuavaDoctor Media Diagnostics Dataset. Hugging Face, revision `68742a9`.
+   https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics
