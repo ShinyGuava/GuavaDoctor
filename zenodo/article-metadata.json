@@ -1,15 +1,52 @@
 {
-  "title": "GuavaDoctor: requirement-based media verification for AI agents",
+  "title": "GuavaDoctor: Requirement-Based Media Verification for AI Agents",
+  "doi": "10.5281/zenodo.25552284",
   "upload_type": "publication",
-  "publication_type": "technicalnote",
-  "description": "<p>This technical note describes the design of GuavaDoctor 0.1.0 and its results on 20 synthetic media samples with known events.</p><p>Developed by ShinyGuava, https://shinyguava.com/</p>",
-  "creators": [{ "name": "ShinyGuava" }],
+  "publication_type": "report",
+  "publication_date": "2026-12-23",
+  "version": "1.0",
+  "description": "<p>This technical report describes GuavaDoctor 0.1.0, an open-source command line tool that helps AI agents and people verify local video and audio files. The tool uses FFmpeg to measure black, frozen and silent segments, decoding errors, loudness and peaks, and compares a file with stated requirements. Its report separates confirmed violations, possible problems and items that were not verified.</p><p>The report includes a functional evaluation on 20 synthetic media samples with known events. All 15 planted segments at least as long as the default detection thresholds were found, with boundary errors of at most 5 ms and no unexpected segments. The samples are simple and were generated with FFmpeg, so these results do not estimate accuracy on real-world media.</p><p>This report has not been peer reviewed. Developed by ShinyGuava, https://shinyguava.com/</p>",
+  "creators": [
+    {
+      "name": "ShinyGuava"
+    }
+  ],
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
-  "related_identifiers": [
-    { "identifier": "https://github.com/ShinyGuava/GuavaDoctor", "relation": "references", "scheme": "url" },
-    { "identifier": "https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics", "relation": "references", "resource_type": "dataset", "scheme": "url" }
+  "keywords": [
+    "ffmpeg",
+    "media diagnostics",
+    "video quality control",
+    "synthetic dataset",
+    "loudness",
+    "ai agents"
   ],
-  "keywords": ["ffmpeg", "media diagnostics", "synthetic dataset", "loudness", "ai agents"]
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25551995",
+      "relation": "documents",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/ShinyGuava/GuavaDoctor",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "url"
+    }
+  ],
+  "references": [
+    "FFmpeg developers. FFmpeg Filters Documentation. https://ffmpeg.org/ffmpeg-filters.html",
+    "ITU-R. Recommendation BS.1770: Algorithms to measure audio programme loudness and true-peak audio level. https://www.itu.int/rec/R-REC-BS.1770",
+    "EBU. R 128: Loudness normalisation and permitted maximum level of audio signals. https://tech.ebu.ch/publications/r128",
+    "ShinyGuava (2026). GuavaDoctor Media Diagnostics Dataset. Hugging Face, revision 68742a9. https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics",
+    "ShinyGuava (2026). GuavaDoctor: local media verification and diagnostics for AI agents (version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25551995"
+  ]
 }

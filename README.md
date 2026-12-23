@@ -1,5 +1,6 @@
 # GuavaDoctor
 
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25551995.svg)](https://doi.org/10.5281/zenodo.25551995)
 [![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics)
 
 **Let your AI agent verify the video it just made.**
@@ -169,6 +170,17 @@ The [`dataset`](dataset) folder in this repository holds the same annotations an
 .venv\Scripts\python dataset\generate_dataset.py
 .venv\Scripts\python scripts\evaluate_dataset.py
 ```
+
+## Technical report and citation
+
+The technical report describes the design, evaluation and limitations of GuavaDoctor 0.1.0. It has not been peer reviewed.
+
+- **Software, version 0.1.0:** ShinyGuava (2026). *GuavaDoctor: local media verification and diagnostics for AI agents*.
+  Zenodo. [https://doi.org/10.5281/zenodo.25551995](https://doi.org/10.5281/zenodo.25551995)
+- **Technical report, version 1.0:** ShinyGuava (2026). *GuavaDoctor: Requirement-Based Media Verification for AI Agents*.
+  Zenodo. [https://doi.org/10.5281/zenodo.25552284](https://doi.org/10.5281/zenodo.25552284)
+
+Citation metadata for the software, report and dataset is in [`CITATION.cff`](CITATION.cff).
 
 ## Development
 

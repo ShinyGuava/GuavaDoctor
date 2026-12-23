@@ -3,6 +3,8 @@ message: "If you use GuavaDoctor, please cite it as below."
 type: software
 title: "GuavaDoctor"
 version: "0.1.0"
+doi: 10.5281/zenodo.25551995
+date-released: 2026-12-23
 license: Apache-2.0
 url: "https://shinyguava.com/"
 repository-code: "https://github.com/ShinyGuava/GuavaDoctor"
@@ -17,6 +19,18 @@ keywords:
   - audio
   - ai agents
 references:
+  - type: report
+    title: "GuavaDoctor: Requirement-Based Media Verification for AI Agents"
+    authors:
+      - name: "ShinyGuava"
+        website: "https://shinyguava.com/"
+    version: "1.0"
+    date-published: 2026-12-23
+    year: 2026
+    publisher:
+      name: "Zenodo"
+    license: CC-BY-4.0
+    doi: 10.5281/zenodo.25552284
   - type: data
     title: "GuavaDoctor Media Diagnostics Dataset"
     authors:

@@ -1,13 +1,21 @@
-# GuavaDoctor: requirement-based media verification for AI agents
+# GuavaDoctor: Requirement-Based Media Verification for AI Agents
+
+**Technical Report, Version 1.0**
 
 ShinyGuava, https://shinyguava.com/
 
-Technical note for GuavaDoctor 0.1.0, December 2026. License: CC BY 4.0.
+23 December 2026
+
+Published on Zenodo: https://doi.org/10.5281/zenodo.25552284
+
+Software described: GuavaDoctor 0.1.0, https://doi.org/10.5281/zenodo.25551995
+
+This report has not been peer reviewed. License: CC BY 4.0.
 
 ## Abstract
 
 AI agents can render and transcode video, but a command that finishes without an error does not show that the result
-is what the user asked for. GuavaDoctor is a small open-source command line tool that decodes a local media file with
+is what the user asked for. GuavaDoctor [5] is a small open-source command line tool that decodes a local media file with
 FFmpeg, measures black, frozen and silent segments, loudness and peaks, and compares the file with stated requirements.
 Its report separates confirmed violations, possible problems and unverified items. On 20 synthetic samples, all 15
 planted segments that were at least as long as the default thresholds were found, with boundary errors of at most 5 ms
@@ -21,9 +29,14 @@ An agent that uses them directly must choose the filters and thresholds, parse t
 until the end of the file, and decide what a measurement means. The last step is easy to get wrong: a black segment may
 be a rendering fault or an intended pause, and a check that did not run may be mistaken for one that passed.
 
-GuavaDoctor fixes the detection procedure and makes the interpretation explicit.
+GuavaDoctor fixes the detection procedure and makes the interpretation explicit. This report describes version 0.1.0 and
+a functional evaluation on synthetic samples. The detectors themselves are FFmpeg's; GuavaDoctor adds the procedure
+around them, the comparison with requirements, and the report.
 
 ## 2. Method
+
+GuavaDoctor is written in Python and uses only the standard library, with FFmpeg and FFprobe as external programs. It runs
+locally and needs no AI model, GPU or paid service. It opens the input for reading only.
 
 **Probing.** FFprobe supplies the container, streams, display size after rotation, average frame rate and declared
 duration. One video and one audio stream are selected, preferring default streams and never cover art. Other streams
@@ -49,6 +62,30 @@ lowered to match.
 **Interpretation.** Without a stated limit, a segment is a *possible* problem. Exceeding a limit is a *confirmed*
 violation. Loudness and peaks are always reported as measurements, never as problems. Execution, requirements and review
 each have their own status, and a requirement that could not be verified is `unknown` rather than passed.
+
+| Status | Question answered | Values |
+|---|---|---|
+| Execution | Did the planned checks finish? | complete, partial, failed |
+| Expectation | Were the stated requirements met? | pass, fail, unknown, not requested |
+| Review | Does anything need attention? | clear, review required, unknown |
+
+**Output.** The result is a JSON report with a published schema, and a Markdown summary generated from it. Findings carry
+time ranges, measured values and a written recommendation. When an output folder is given, up to 12 evidence frames are
+saved. Exit codes let scripts tell a failed requirement from an incomplete check. A skill file (`SKILL.md`) tells an agent
+how to run the tool and how to read these results.
+
+### Example
+
+The sample `combined.mp4` contains black at 1-3 s, a held frame at 5-8 s and silence at 6-9 s. It was checked with the
+requirements that audio is present and that no black segment lasts longer than 1 s. The main findings were:
+
+| Finding | Severity | Time range |
+|---|---|---|
+| `EXPECTED_MAX_BLACK_EXCEEDED` | error, confirmed | 1.000-3.000 s |
+| `VIDEO_FREEZE_SEGMENT` | warning, possible | 5.000-8.000 s |
+| `AUDIO_SILENCE_SEGMENT` | warning, possible | 6.003-9.000 s |
+
+Only the black segment is a confirmed violation, because only that limit was stated.
 
 ## 3. Evaluation
 
@@ -102,11 +139,16 @@ was reported for the truncated file and for no other. All 20 files were unchange
 
 ## 5. Availability
 
-The source code is at https://github.com/ShinyGuava/GuavaDoctor and is licensed under Apache-2.0. The dataset is
-published at https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics. Its media and
-annotations are licensed under CC BY 4.0, and the
-generator is included. After installing GuavaDoctor, run `python dataset/generate_dataset.py` and
-`python scripts/evaluate_dataset.py` to repeat the evaluation.
+| Item | Location | License |
+|---|---|---|
+| Software, version 0.1.0 (archived) | https://doi.org/10.5281/zenodo.25551995 | Apache-2.0 |
+| Source code | https://github.com/ShinyGuava/GuavaDoctor | Apache-2.0 |
+| Dataset media and annotations | https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics | CC BY 4.0 |
+| Dataset generator script | Included with the source code and the dataset | Apache-2.0 |
+
+The DOI above identifies version 0.1.0 specifically, which is release `v0.1.0` in the source repository. After installing
+GuavaDoctor, run `python dataset/generate_dataset.py` and `python scripts/evaluate_dataset.py` in the source folder to
+repeat the evaluation. Another FFmpeg version may produce different files and slightly different values.
 
 ## References
 
@@ -116,3 +158,5 @@ generator is included. After installing GuavaDoctor, run `python dataset/generat
 3. EBU. R 128: Loudness normalisation and permitted maximum level of audio signals. https://tech.ebu.ch/publications/r128
 4. ShinyGuava (2026). GuavaDoctor Media Diagnostics Dataset. Hugging Face, revision `68742a9`.
    https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics
+5. ShinyGuava (2026). GuavaDoctor: local media verification and diagnostics for AI agents (version 0.1.0). Zenodo.
+   https://doi.org/10.5281/zenodo.25551995
