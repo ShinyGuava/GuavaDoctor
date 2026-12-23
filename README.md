@@ -151,8 +151,17 @@ measurements and never produce a finding.
 ## Use with an AI agent
 
 [`skills/guavadoctor/SKILL.md`](skills/guavadoctor/SKILL.md) tells an agent when to run GuavaDoctor and how to
-read the result. For Claude Code, copy the `skills/guavadoctor` folder into `.claude/skills/` in your project
-or your home folder. `guavadoctor` must be on the agent's `PATH`.
+read the result. You can install the skill with the Skills CLI, which needs Node.js:
+
+```bash
+npx skills add ShinyGuava/GuavaDoctor
+```
+
+This command installs only the Agent Skill. It does not install the GuavaDoctor CLI, Python or FFmpeg; see
+[Install](#install) for those.
+
+Alternatively, for Claude Code, copy the `skills/guavadoctor` folder into `.claude/skills/` in your project
+or your home folder. In both cases, `guavadoctor` must be on the agent's `PATH`.
 
 The report format is defined in [`schema/report.schema.json`](schema/report.schema.json).
 
