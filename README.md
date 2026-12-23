@@ -13,7 +13,10 @@ people a Markdown summary, and gives scripts and AI agents a structured JSON rep
 
 Developed by [ShinyGuava](https://shinyguava.com/). Licensed under Apache-2.0.
 
-## What it looks like
+## Example: Diagnosing a Test Video
+
+This demonstration uses a synthetic test video with deliberately inserted black, frozen, and silent segments to
+showcase GuavaDoctor's diagnostic capabilities.
 
 A clip has a black section, a held picture and a silent section. The requirement is that no black segment
 lasts longer than 1 second:
@@ -28,7 +31,10 @@ guavadoctor check combined.mp4 --expect max_black_duration=1 --expect audio=pres
 | `VIDEO_FREEZE_SEGMENT` | warning, possible | 5.000-8.000 s |
 | `AUDIO_SILENCE_SEGMENT` | warning, possible | 6.003-9.000 s |
 
-The exit code is 1 because a stated requirement was not met. The complete reports in
+The errors and warnings shown above are diagnostic findings in the test media, not errors in GuavaDoctor itself. An
+exit code of 1 indicates that a specified media requirement was not met.
+
+The complete reports in
 [`examples`](examples) come from real runs:
 
 - [Black, frozen and silent segments](examples/combined/report.md)
