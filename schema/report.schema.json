@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GuavaDoctor report",
+  "description": "Diagnosis report written by GuavaDoctor. Developed by ShinyGuava, https://shinyguava.com/",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "developer": {
+          "type": "string"
+        },
+        "homepage": {
+          "type": "string"
+        },
+        "ffmpeg": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ffprobe": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "developer",
+        "homepage",
+        "ffmpeg",
+        "ffprobe"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "size_bytes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "size_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "media": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "container": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration_s": {
+          "type": "object",
+          "properties": {
+            "container": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "measured": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "measured_from": {
+              "enum": [
+                "video",
+                "audio"
+              ]
+            }
+          },
+          "required": [
+            "container",
+            "measured"
+          ],
+          "additionalProperties": false
+        },
+        "bit_rate": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "streams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer"
+              },
+              "type": {
+                "type": "string"
+              },
+              "codec": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "index",
+              "type",
+              "codec"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "container",
+        "duration_s",
+        "bit_rate",
+        "streams"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "full",
+            "quick"
+          ]
+        },
+        "selected_streams": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "not_covered": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "item",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "selected_streams",
+        "not_covered"
+      ],
+      "additionalProperties": false
+    },
+    "configuration": {
+      "type": "object",
+      "properties": {
+        "ruleset": {
+          "type": "string"
+        },
+        "timeout_s": {
+          "type": "number"
+        },
+        "black": {
+          "type": "object",
+          "properties": {
+            "min_duration_s": {
+              "type": "number"
+            },
+            "pixel_threshold": {
+              "type": "number"
+            },
+            "picture_ratio": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "min_duration_s",
+            "pixel_threshold",
+            "picture_ratio"
+          ],
+          "additionalProperties": false
+        },
+        "freeze": {
+          "type": "object",
+          "properties": {
+            "min_duration_s": {
+              "type": "number"
+            },
+            "noise_db": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "min_duration_s",
+            "noise_db"
+          ],
+          "additionalProperties": false
+        },
+        "silence": {
+          "type": "object",
+          "properties": {
+            "min_duration_s": {
+              "type": "number"
+            },
+            "noise_db": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "min_duration_s",
+            "noise_db"
+          ],
+          "additionalProperties": false
+        },
+        "duration_consistency_tolerance_s": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "ruleset",
+        "timeout_s"
+      ],
+      "additionalProperties": false
+    },
+    "measurements": {
+      "type": "object",
+      "properties": {
+        "audio_loudness": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "stream_index": {
+              "type": "integer"
+            },
+            "integrated_lufs": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "loudness_range_lu": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "true_peak_dbtp": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sample_peak_dbfs": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "below_measurement_gate": {
+              "type": "boolean"
+            },
+            "method": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "stream_index",
+            "integrated_lufs",
+            "loudness_range_lu",
+            "true_peak_dbtp",
+            "sample_peak_dbfs",
+            "below_measurement_gate",
+            "method",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "audio_loudness"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "execution_status": {
+          "enum": [
+            "complete",
+            "partial",
+            "failed"
+          ]
+        },
+        "expectation_status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "not_requested"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "clear",
+            "review_required",
+            "unknown"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "error": {
+              "type": "integer"
+            },
+            "warning": {
+              "type": "integer"
+            },
+            "info": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "error",
+            "warning",
+            "info"
+          ],
+          "additionalProperties": false
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "execution_status",
+        "expectation_status",
+        "review_status",
+        "counts",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "expectations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "expected": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "actual": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "type": "number"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finding_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^F[0-9]{3,}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "expected",
+          "actual",
+          "status",
+          "reason",
+          "finding_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "partial",
+              "skipped",
+              "failed",
+              "not_applicable",
+              "inconclusive"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^F[0-9]{3,}$"
+          },
+          "code": {
+            "type": "string"
+          },
+          "check_id": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "certainty": {
+            "enum": [
+              "confirmed",
+              "possible",
+              null
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "impact": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "stream_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "start_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "end_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "stream_index",
+              "start_s",
+              "end_s"
+            ],
+            "additionalProperties": false
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "method": {
+                "type": "string"
+              },
+              "measured": {
+                "type": "object"
+              },
+              "artifact_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^A[0-9]{3,}$"
+                }
+              }
+            },
+            "required": [
+              "method",
+              "measured",
+              "artifact_ids"
+            ],
+            "additionalProperties": false
+          },
+          "recommendation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "related_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^F[0-9]{3,}$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "check_id",
+          "severity",
+          "certainty",
+          "message",
+          "impact",
+          "location",
+          "evidence",
+          "recommendation",
+          "related_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^A[0-9]{3,}$"
+          },
+          "type": {
+            "const": "frame"
+          },
+          "path": {
+            "type": "string"
+          },
+          "time_s": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "path",
+          "time_s"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "tool",
+    "input",
+    "media",
+    "scope",
+    "configuration",
+    "measurements",
+    "summary",
+    "expectations",
+    "checks",
+    "findings",
+    "artifacts"
+  ],
+  "additionalProperties": false
+}

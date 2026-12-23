@@ -1,0 +1,12 @@
+{
+  "title": "GuavaDoctor: requirement-based media verification for AI agents",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "description": "<p>This technical note describes the design of GuavaDoctor 0.1.0 and its results on 20 synthetic media samples with known events.</p><p>Developed by ShinyGuava, https://shinyguava.com/</p>",
+  "creators": [{ "name": "ShinyGuava" }],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "related_identifiers": [{ "identifier": "https://github.com/ShinyGuava/GuavaDoctor", "relation": "references", "scheme": "url" }],
+  "keywords": ["ffmpeg", "media diagnostics", "synthetic dataset", "loudness", "ai agents"]
+}

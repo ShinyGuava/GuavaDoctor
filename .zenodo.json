@@ -1,0 +1,12 @@
+{
+  "title": "GuavaDoctor: local media verification and diagnostics for AI agents",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "description": "<p>GuavaDoctor checks a local video or audio file with FFmpeg and reports media information, decoding errors, black, frozen and silent segments, loudness and peaks, and whether stated requirements are met. It writes JSON and Markdown reports and includes a skill file for AI agents.</p><p>Developed by ShinyGuava, https://shinyguava.com/</p>",
+  "creators": [{ "name": "ShinyGuava" }],
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "related_identifiers": [{ "identifier": "https://github.com/ShinyGuava/GuavaDoctor", "relation": "isSupplementTo", "scheme": "url" }],
+  "keywords": ["ffmpeg", "media diagnostics", "video", "audio", "loudness", "ai agents"]
+}

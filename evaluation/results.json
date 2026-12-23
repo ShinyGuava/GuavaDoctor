@@ -1,0 +1,600 @@
+{
+  "environment": {
+    "guavadoctor": "0.1.0",
+    "ffmpeg": "8.0-full_build-www.gyan.dev",
+    "python": "3.11.9",
+    "system": "Windows-10-10.0.26100-SP0"
+  },
+  "summary": {
+    "files": 20,
+    "media_info_correct": 20,
+    "files_unchanged": 20,
+    "requirement_results_correct": 20,
+    "decode_errors_correct": 20,
+    "segments": {
+      "black": {
+        "planted": 3,
+        "detected": 3,
+        "below_threshold": 0,
+        "unexpected": 0,
+        "max_boundary_error_s": 0.0
+      },
+      "freeze": {
+        "planted": 7,
+        "detected": 7,
+        "below_threshold": 0,
+        "unexpected": 0,
+        "max_boundary_error_s": 0.0
+      },
+      "silence": {
+        "planted": 6,
+        "detected": 5,
+        "below_threshold": 1,
+        "unexpected": 0,
+        "max_boundary_error_s": 0.005
+      }
+    },
+    "total_elapsed_s": 4.04
+  },
+  "files": [
+    {
+      "file_name": "media/normal_av.mp4",
+      "media_info_correct": true,
+      "segments": {},
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.23
+    },
+    {
+      "file_name": "media/black_middle.mp4",
+      "media_info_correct": true,
+      "segments": {
+        "black": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 3.0,
+                "end_s": 6.0
+              },
+              "detected": [
+                3.0,
+                6.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        },
+        "freeze": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 3.0,
+                "end_s": 6.0,
+                "inside_black": true
+              },
+              "detected": [
+                3.0,
+                6.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.22
+    },
+    {
+      "file_name": "media/black_end.mp4",
+      "media_info_correct": true,
+      "segments": {
+        "black": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 7.0,
+                "end_s": 10.0
+              },
+              "detected": [
+                7.0,
+                10.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        },
+        "freeze": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 7.0,
+                "end_s": 10.0,
+                "inside_black": true
+              },
+              "detected": [
+                7.0,
+                10.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.22
+    },
+    {
+      "file_name": "media/freeze_middle.mp4",
+      "media_info_correct": true,
+      "segments": {
+        "freeze": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 4.0,
+                "end_s": 7.0,
+                "inside_black": false
+              },
+              "detected": [
+                4.0,
+                7.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.22
+    },
+    {
+      "file_name": "media/freeze_end.mp4",
+      "media_info_correct": true,
+      "segments": {
+        "freeze": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 7.0,
+                "end_s": 10.0,
+                "inside_black": false
+              },
+              "detected": [
+                7.0,
+                10.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.22
+    },
+    {
+      "file_name": "media/static_picture.mp4",
+      "media_info_correct": true,
+      "segments": {
+        "freeze": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 0.0,
+                "end_s": 10.0,
+                "inside_black": false
+              },
+              "detected": [
+                0.0,
+                10.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.21
+    },
+    {
+      "file_name": "media/silence_middle.mp4",
+      "media_info_correct": true,
+      "segments": {
+        "silence": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 3.0,
+                "end_s": 6.0
+              },
+              "detected": [
+                3.0,
+                6.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.22
+    },
+    {
+      "file_name": "media/silence_end.mp4",
+      "media_info_correct": true,
+      "segments": {
+        "silence": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 7.0,
+                "end_s": 10.0
+              },
+              "detected": [
+                7.003,
+                10.005
+              ],
+              "boundary_error_s": 0.005
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.23
+    },
+    {
+      "file_name": "media/silence_short.mp4",
+      "media_info_correct": true,
+      "segments": {
+        "silence": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 4.0,
+                "end_s": 5.5
+              },
+              "detected": null,
+              "below_threshold": true
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.23
+    },
+    {
+      "file_name": "media/silence_full.mp4",
+      "media_info_correct": true,
+      "segments": {
+        "silence": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 0.0,
+                "end_s": 10.0
+              },
+              "detected": [
+                0.0,
+                10.005
+              ],
+              "boundary_error_s": 0.005
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.22
+    },
+    {
+      "file_name": "media/no_audio.mp4",
+      "media_info_correct": true,
+      "segments": {},
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.15
+    },
+    {
+      "file_name": "media/combined.mp4",
+      "media_info_correct": true,
+      "segments": {
+        "black": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 1.0,
+                "end_s": 3.0
+              },
+              "detected": [
+                1.0,
+                3.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        },
+        "freeze": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 1.0,
+                "end_s": 3.0,
+                "inside_black": true
+              },
+              "detected": [
+                1.0,
+                3.0
+              ],
+              "boundary_error_s": 0.0
+            },
+            {
+              "planted": {
+                "start_s": 5.0,
+                "end_s": 8.0,
+                "inside_black": false
+              },
+              "detected": [
+                5.0,
+                8.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        },
+        "silence": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 6.0,
+                "end_s": 9.0
+              },
+              "detected": [
+                6.003,
+                9.0
+              ],
+              "boundary_error_s": 0.003
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.22
+    },
+    {
+      "file_name": "media/wrong_parameters.mp4",
+      "media_info_correct": true,
+      "segments": {},
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [
+        "duration",
+        "width",
+        "height",
+        "fps"
+      ],
+      "violations_expected": [
+        "duration",
+        "width",
+        "height",
+        "fps"
+      ],
+      "loudness": null,
+      "elapsed_s": 0.2
+    },
+    {
+      "file_name": "media/ntsc_rate.mp4",
+      "media_info_correct": true,
+      "segments": {},
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [
+        "fps"
+      ],
+      "violations_expected": [
+        "fps"
+      ],
+      "loudness": null,
+      "elapsed_s": 0.22
+    },
+    {
+      "file_name": "media/rotated.mp4",
+      "media_info_correct": true,
+      "segments": {},
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.23
+    },
+    {
+      "file_name": "media/truncated.mp4",
+      "media_info_correct": true,
+      "segments": {},
+      "unchanged": true,
+      "decode_error_reported": true,
+      "damaged": true,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.2
+    },
+    {
+      "file_name": "media/tone_minus23.wav",
+      "media_info_correct": true,
+      "segments": {},
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": {
+        "integrated_lufs": {
+          "reference": -23.0,
+          "measured": -23.0
+        },
+        "sample_peak_dbfs": {
+          "reference": -23.0,
+          "measured": -23.0
+        },
+        "true_peak_dbtp": {
+          "reference": -23.0,
+          "measured": -23.0
+        }
+      },
+      "elapsed_s": 0.15
+    },
+    {
+      "file_name": "media/tone_minus6.wav",
+      "media_info_correct": true,
+      "segments": {},
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": {
+        "integrated_lufs": {
+          "reference": -6.0,
+          "measured": -6.0
+        },
+        "sample_peak_dbfs": {
+          "reference": -6.0,
+          "measured": -6.0
+        },
+        "true_peak_dbtp": {
+          "reference": -6.0,
+          "measured": -6.0
+        }
+      },
+      "elapsed_s": 0.15
+    },
+    {
+      "file_name": "media/tone_intersample_peak.wav",
+      "media_info_correct": true,
+      "segments": {},
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": {
+        "integrated_lufs": {
+          "reference": null,
+          "measured": -2.7
+        },
+        "sample_peak_dbfs": {
+          "reference": -9.03,
+          "measured": -9.0
+        },
+        "true_peak_dbtp": {
+          "reference": -6.02,
+          "measured": -6.0
+        }
+      },
+      "elapsed_s": 0.15
+    },
+    {
+      "file_name": "media/audio_silence_middle.wav",
+      "media_info_correct": true,
+      "segments": {
+        "silence": {
+          "matches": [
+            {
+              "planted": {
+                "start_s": 3.0,
+                "end_s": 6.0
+              },
+              "detected": [
+                3.0,
+                6.0
+              ],
+              "boundary_error_s": 0.0
+            }
+          ],
+          "unexpected": []
+        }
+      },
+      "unchanged": true,
+      "decode_error_reported": false,
+      "damaged": false,
+      "violations_reported": [],
+      "violations_expected": [],
+      "loudness": null,
+      "elapsed_s": 0.15
+    }
+  ]
+}

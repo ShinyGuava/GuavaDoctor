@@ -1,0 +1,262 @@
+{
+  "schema_version": "0.1",
+  "tool": {
+    "name": "GuavaDoctor",
+    "version": "0.1.0",
+    "developer": "ShinyGuava",
+    "homepage": "https://shinyguava.com/",
+    "ffmpeg": "8.0-full_build-www.gyan.dev",
+    "ffprobe": "8.0-full_build-www.gyan.dev"
+  },
+  "input": {
+    "name": "wrong_parameters.mp4",
+    "size_bytes": 564822
+  },
+  "media": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": {
+      "container": 8.0,
+      "measured": 8.0,
+      "measured_from": "video"
+    },
+    "bit_rate": 564822,
+    "streams": [
+      {
+        "index": 0,
+        "type": "video",
+        "codec": "h264",
+        "default": true,
+        "bit_rate": 461192,
+        "duration_s": 8.0,
+        "attached_picture": false,
+        "coded_width": 480,
+        "coded_height": 270,
+        "display_width": 480,
+        "display_height": 270,
+        "rotation_deg": 0,
+        "sample_aspect_ratio": "1/1",
+        "square_pixels": true,
+        "avg_fps": "25/1",
+        "pixel_format": "yuv420p",
+        "start_offset_s": 0.0
+      },
+      {
+        "index": 1,
+        "type": "audio",
+        "codec": "aac",
+        "default": true,
+        "bit_rate": 95882,
+        "duration_s": 8.0,
+        "channels": 2,
+        "channel_layout": "stereo",
+        "sample_rate": 48000,
+        "start_offset_s": 0.0
+      }
+    ]
+  },
+  "scope": {
+    "mode": "full",
+    "selected_streams": [
+      0,
+      1
+    ],
+    "not_covered": []
+  },
+  "configuration": {
+    "ruleset": "1",
+    "timeout_s": 1800,
+    "black": {
+      "min_duration_s": 0.5,
+      "pixel_threshold": 0.1,
+      "picture_ratio": 0.98
+    },
+    "freeze": {
+      "min_duration_s": 2.0,
+      "noise_db": -60
+    },
+    "silence": {
+      "min_duration_s": 2.0,
+      "noise_db": -60
+    },
+    "duration_consistency_tolerance_s": 0.5
+  },
+  "measurements": {
+    "audio_loudness": {
+      "stream_index": 1,
+      "integrated_lufs": -16.9,
+      "loudness_range_lu": 1.1,
+      "true_peak_dbtp": -13.9,
+      "sample_peak_dbfs": -13.9,
+      "below_measurement_gate": false,
+      "method": "ffmpeg.ebur128",
+      "note": "Objective measurements only. Whether these values are suitable depends on the delivery target; they are not findings and do not indicate a defect by themselves."
+    }
+  },
+  "summary": {
+    "execution_status": "complete",
+    "expectation_status": "fail",
+    "review_status": "review_required",
+    "counts": {
+      "error": 4,
+      "warning": 0,
+      "info": 0
+    },
+    "truncated": false
+  },
+  "expectations": [
+    {
+      "key": "duration",
+      "expected": 10.0,
+      "actual": 8.0,
+      "status": "fail",
+      "reason": null,
+      "finding_id": "F001",
+      "tolerance": 0.1
+    },
+    {
+      "key": "width",
+      "expected": 640,
+      "actual": 480,
+      "status": "fail",
+      "reason": null,
+      "finding_id": "F002"
+    },
+    {
+      "key": "height",
+      "expected": 360,
+      "actual": 270,
+      "status": "fail",
+      "reason": null,
+      "finding_id": "F003"
+    },
+    {
+      "key": "fps",
+      "expected": 30.0,
+      "actual": 25.0,
+      "status": "fail",
+      "reason": null,
+      "finding_id": "F004",
+      "tolerance": 0.01
+    }
+  ],
+  "checks": [
+    {
+      "id": "media.probe",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "video.decode",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "audio.decode",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "video.black",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "video.freeze",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "audio.silence",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "audio.loudness",
+      "status": "completed",
+      "reason": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "F001",
+      "code": "EXPECTED_DURATION_MISMATCH",
+      "check_id": "media.probe",
+      "severity": "error",
+      "certainty": "confirmed",
+      "message": "The duration differs from the expected value.",
+      "impact": "The file does not meet the stated requirement.",
+      "location": null,
+      "evidence": {
+        "method": "expectation",
+        "measured": {
+          "expected": 10.0,
+          "actual": 8.0
+        },
+        "artifact_ids": []
+      },
+      "recommendation": "Check the timeline length and the render range, then render to a new file.",
+      "related_ids": []
+    },
+    {
+      "id": "F002",
+      "code": "EXPECTED_WIDTH_MISMATCH",
+      "check_id": "media.probe",
+      "severity": "error",
+      "certainty": "confirmed",
+      "message": "The display width differs from the expected value.",
+      "impact": "The file does not meet the stated requirement.",
+      "location": null,
+      "evidence": {
+        "method": "expectation",
+        "measured": {
+          "expected": 640,
+          "actual": 480
+        },
+        "artifact_ids": []
+      },
+      "recommendation": "Check the output resolution and rotation settings, then render to a new file.",
+      "related_ids": []
+    },
+    {
+      "id": "F003",
+      "code": "EXPECTED_HEIGHT_MISMATCH",
+      "check_id": "media.probe",
+      "severity": "error",
+      "certainty": "confirmed",
+      "message": "The display height differs from the expected value.",
+      "impact": "The file does not meet the stated requirement.",
+      "location": null,
+      "evidence": {
+        "method": "expectation",
+        "measured": {
+          "expected": 360,
+          "actual": 270
+        },
+        "artifact_ids": []
+      },
+      "recommendation": "Check the output resolution and rotation settings, then render to a new file.",
+      "related_ids": []
+    },
+    {
+      "id": "F004",
+      "code": "EXPECTED_FPS_MISMATCH",
+      "check_id": "media.probe",
+      "severity": "error",
+      "certainty": "confirmed",
+      "message": "The average frame rate differs from the expected value.",
+      "impact": "The file does not meet the stated requirement.",
+      "location": null,
+      "evidence": {
+        "method": "expectation",
+        "measured": {
+          "expected": 30.0,
+          "actual": 25.0
+        },
+        "artifact_ids": []
+      },
+      "recommendation": "Check the output frame rate setting, then render to a new file.",
+      "related_ids": []
+    }
+  ],
+  "artifacts": []
+}

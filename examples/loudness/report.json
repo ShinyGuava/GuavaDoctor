@@ -1,0 +1,126 @@
+{
+  "schema_version": "0.1",
+  "tool": {
+    "name": "GuavaDoctor",
+    "version": "0.1.0",
+    "developer": "ShinyGuava",
+    "homepage": "https://shinyguava.com/",
+    "ffmpeg": "8.0-full_build-www.gyan.dev",
+    "ffprobe": "8.0-full_build-www.gyan.dev"
+  },
+  "input": {
+    "name": "tone_minus23.wav",
+    "size_bytes": 1920044
+  },
+  "media": {
+    "container": "wav",
+    "duration_s": {
+      "container": 10.0,
+      "measured": 10.0,
+      "measured_from": "audio"
+    },
+    "bit_rate": 1536035,
+    "streams": [
+      {
+        "index": 0,
+        "type": "audio",
+        "codec": "pcm_s16le",
+        "default": false,
+        "bit_rate": 1536000,
+        "duration_s": 10.0,
+        "channels": 2,
+        "channel_layout": null,
+        "sample_rate": 48000,
+        "start_offset_s": null
+      }
+    ]
+  },
+  "scope": {
+    "mode": "full",
+    "selected_streams": [
+      0
+    ],
+    "not_covered": []
+  },
+  "configuration": {
+    "ruleset": "1",
+    "timeout_s": 1800,
+    "black": {
+      "min_duration_s": 0.5,
+      "pixel_threshold": 0.1,
+      "picture_ratio": 0.98
+    },
+    "freeze": {
+      "min_duration_s": 2.0,
+      "noise_db": -60
+    },
+    "silence": {
+      "min_duration_s": 2.0,
+      "noise_db": -60
+    },
+    "duration_consistency_tolerance_s": 0.5
+  },
+  "measurements": {
+    "audio_loudness": {
+      "stream_index": 0,
+      "integrated_lufs": -23.0,
+      "loudness_range_lu": 0.0,
+      "true_peak_dbtp": -23.0,
+      "sample_peak_dbfs": -23.0,
+      "below_measurement_gate": false,
+      "method": "ffmpeg.ebur128",
+      "note": "Objective measurements only. Whether these values are suitable depends on the delivery target; they are not findings and do not indicate a defect by themselves."
+    }
+  },
+  "summary": {
+    "execution_status": "complete",
+    "expectation_status": "not_requested",
+    "review_status": "clear",
+    "counts": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    },
+    "truncated": false
+  },
+  "expectations": [],
+  "checks": [
+    {
+      "id": "media.probe",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "video.decode",
+      "status": "not_applicable",
+      "reason": "NO_VIDEO_STREAM"
+    },
+    {
+      "id": "audio.decode",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "video.black",
+      "status": "not_applicable",
+      "reason": "NO_VIDEO_STREAM"
+    },
+    {
+      "id": "video.freeze",
+      "status": "not_applicable",
+      "reason": "NO_VIDEO_STREAM"
+    },
+    {
+      "id": "audio.silence",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "audio.loudness",
+      "status": "completed",
+      "reason": null
+    }
+  ],
+  "findings": [],
+  "artifacts": []
+}

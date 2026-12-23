@@ -1,0 +1,154 @@
+{
+  "schema_version": "0.1",
+  "tool": {
+    "name": "GuavaDoctor",
+    "version": "0.1.0",
+    "developer": "ShinyGuava",
+    "homepage": "https://shinyguava.com/",
+    "ffmpeg": "8.0-full_build-www.gyan.dev",
+    "ffprobe": "8.0-full_build-www.gyan.dev"
+  },
+  "input": {
+    "name": "no_audio.mp4",
+    "size_bytes": 996240
+  },
+  "media": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": {
+      "container": 10.0,
+      "measured": 10.0,
+      "measured_from": "video"
+    },
+    "bit_rate": 796992,
+    "streams": [
+      {
+        "index": 0,
+        "type": "video",
+        "codec": "h264",
+        "default": true,
+        "bit_rate": 793604,
+        "duration_s": 10.0,
+        "attached_picture": false,
+        "coded_width": 640,
+        "coded_height": 360,
+        "display_width": 640,
+        "display_height": 360,
+        "rotation_deg": 0,
+        "sample_aspect_ratio": "1/1",
+        "square_pixels": true,
+        "avg_fps": "30/1",
+        "pixel_format": "yuv420p",
+        "start_offset_s": 0.0
+      }
+    ]
+  },
+  "scope": {
+    "mode": "full",
+    "selected_streams": [
+      0
+    ],
+    "not_covered": []
+  },
+  "configuration": {
+    "ruleset": "1",
+    "timeout_s": 1800,
+    "black": {
+      "min_duration_s": 0.5,
+      "pixel_threshold": 0.1,
+      "picture_ratio": 0.98
+    },
+    "freeze": {
+      "min_duration_s": 2.0,
+      "noise_db": -60
+    },
+    "silence": {
+      "min_duration_s": 2.0,
+      "noise_db": -60
+    },
+    "duration_consistency_tolerance_s": 0.5
+  },
+  "measurements": {
+    "audio_loudness": null
+  },
+  "summary": {
+    "execution_status": "complete",
+    "expectation_status": "fail",
+    "review_status": "review_required",
+    "counts": {
+      "error": 1,
+      "warning": 0,
+      "info": 0
+    },
+    "truncated": false
+  },
+  "expectations": [
+    {
+      "key": "audio",
+      "expected": "present",
+      "actual": "absent",
+      "status": "fail",
+      "reason": null,
+      "finding_id": "F001"
+    }
+  ],
+  "checks": [
+    {
+      "id": "media.probe",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "video.decode",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "audio.decode",
+      "status": "not_applicable",
+      "reason": "NO_AUDIO_STREAM"
+    },
+    {
+      "id": "video.black",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "video.freeze",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "audio.silence",
+      "status": "not_applicable",
+      "reason": "NO_AUDIO_STREAM"
+    },
+    {
+      "id": "audio.loudness",
+      "status": "not_applicable",
+      "reason": "NO_AUDIO_STREAM"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F001",
+      "code": "EXPECTED_AUDIO_MISMATCH",
+      "check_id": "media.probe",
+      "severity": "error",
+      "certainty": "confirmed",
+      "message": "The presence of an audio stream differs from the expectation.",
+      "impact": "The file does not meet the stated requirement.",
+      "location": null,
+      "evidence": {
+        "method": "expectation",
+        "measured": {
+          "expected": "present",
+          "actual": "absent"
+        },
+        "artifact_ids": []
+      },
+      "recommendation": "Check whether the audio track is included in the export or stream mapping, then export to a new file.",
+      "related_ids": []
+    }
+  ],
+  "artifacts": []
+}

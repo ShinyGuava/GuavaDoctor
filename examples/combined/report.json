@@ -1,0 +1,312 @@
+{
+  "schema_version": "0.1",
+  "tool": {
+    "name": "GuavaDoctor",
+    "version": "0.1.0",
+    "developer": "ShinyGuava",
+    "homepage": "https://shinyguava.com/",
+    "ffmpeg": "8.0-full_build-www.gyan.dev",
+    "ffprobe": "8.0-full_build-www.gyan.dev"
+  },
+  "input": {
+    "name": "combined.mp4",
+    "size_bytes": 611136
+  },
+  "media": {
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_s": {
+      "container": 10.0,
+      "measured": 10.0,
+      "measured_from": "video"
+    },
+    "bit_rate": 488908,
+    "streams": [
+      {
+        "index": 0,
+        "type": "video",
+        "codec": "h264",
+        "default": true,
+        "bit_rate": 410576,
+        "duration_s": 10.0,
+        "attached_picture": false,
+        "coded_width": 640,
+        "coded_height": 360,
+        "display_width": 640,
+        "display_height": 360,
+        "rotation_deg": 0,
+        "sample_aspect_ratio": "1/1",
+        "square_pixels": true,
+        "avg_fps": "30/1",
+        "pixel_format": "yuv420p",
+        "start_offset_s": 0.0
+      },
+      {
+        "index": 1,
+        "type": "audio",
+        "codec": "aac",
+        "default": true,
+        "bit_rate": 68339,
+        "duration_s": 10.0,
+        "channels": 2,
+        "channel_layout": "stereo",
+        "sample_rate": 48000,
+        "start_offset_s": 0.0
+      }
+    ]
+  },
+  "scope": {
+    "mode": "full",
+    "selected_streams": [
+      0,
+      1
+    ],
+    "not_covered": []
+  },
+  "configuration": {
+    "ruleset": "1",
+    "timeout_s": 1800,
+    "black": {
+      "min_duration_s": 0.5,
+      "pixel_threshold": 0.1,
+      "picture_ratio": 0.98
+    },
+    "freeze": {
+      "min_duration_s": 2.0,
+      "noise_db": -60
+    },
+    "silence": {
+      "min_duration_s": 2.0,
+      "noise_db": -60
+    },
+    "duration_consistency_tolerance_s": 0.5
+  },
+  "measurements": {
+    "audio_loudness": {
+      "stream_index": 1,
+      "integrated_lufs": -17.4,
+      "loudness_range_lu": 11.2,
+      "true_peak_dbtp": -13.9,
+      "sample_peak_dbfs": -13.9,
+      "below_measurement_gate": false,
+      "method": "ffmpeg.ebur128",
+      "note": "Objective measurements only. Whether these values are suitable depends on the delivery target; they are not findings and do not indicate a defect by themselves."
+    }
+  },
+  "summary": {
+    "execution_status": "complete",
+    "expectation_status": "fail",
+    "review_status": "review_required",
+    "counts": {
+      "error": 1,
+      "warning": 2,
+      "info": 2
+    },
+    "truncated": false
+  },
+  "expectations": [
+    {
+      "key": "audio",
+      "expected": "present",
+      "actual": "present",
+      "status": "pass",
+      "reason": null,
+      "finding_id": null
+    },
+    {
+      "key": "max_black_duration",
+      "expected": 1.0,
+      "actual": 2.0,
+      "status": "fail",
+      "reason": null,
+      "finding_id": "F005"
+    }
+  ],
+  "checks": [
+    {
+      "id": "media.probe",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "video.decode",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "audio.decode",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "video.black",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "video.freeze",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "audio.silence",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "id": "audio.loudness",
+      "status": "completed",
+      "reason": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "F001",
+      "code": "VIDEO_BLACK_SEGMENT",
+      "check_id": "video.black",
+      "severity": "info",
+      "certainty": null,
+      "message": "A black segment was measured.",
+      "impact": null,
+      "location": {
+        "stream_index": 0,
+        "start_s": 1.0,
+        "end_s": 3.0
+      },
+      "evidence": {
+        "method": "ffmpeg.blackdetect",
+        "measured": {
+          "duration_s": 2.0,
+          "closed_at_end_of_stream": false
+        },
+        "artifact_ids": [
+          "A001"
+        ]
+      },
+      "recommendation": null,
+      "related_ids": [
+        "F002",
+        "F005"
+      ]
+    },
+    {
+      "id": "F002",
+      "code": "VIDEO_FREEZE_SEGMENT",
+      "check_id": "video.freeze",
+      "severity": "info",
+      "certainty": null,
+      "message": "A segment without visible picture change was measured. It lies inside a black segment and is not counted separately.",
+      "impact": null,
+      "location": {
+        "stream_index": 0,
+        "start_s": 1.0,
+        "end_s": 3.0
+      },
+      "evidence": {
+        "method": "ffmpeg.freezedetect",
+        "measured": {
+          "duration_s": 2.0,
+          "closed_at_end_of_stream": false
+        },
+        "artifact_ids": [
+          "A001"
+        ]
+      },
+      "recommendation": null,
+      "related_ids": [
+        "F001"
+      ]
+    },
+    {
+      "id": "F003",
+      "code": "VIDEO_FREEZE_SEGMENT",
+      "check_id": "video.freeze",
+      "severity": "warning",
+      "certainty": "possible",
+      "message": "A segment without visible picture change was measured.",
+      "impact": "The picture does not move during this time range. Still images and title cards look the same to this check.",
+      "location": {
+        "stream_index": 0,
+        "start_s": 5.0,
+        "end_s": 8.0
+      },
+      "evidence": {
+        "method": "ffmpeg.freezedetect",
+        "measured": {
+          "duration_s": 3.0,
+          "closed_at_end_of_stream": false
+        },
+        "artifact_ids": [
+          "A002"
+        ]
+      },
+      "recommendation": "Ask whether a still picture is intended here. If not, check for a source clip shorter than its slot, dropped frames or a stalled generation step, then render to a new file and check again.",
+      "related_ids": []
+    },
+    {
+      "id": "F004",
+      "code": "AUDIO_SILENCE_SEGMENT",
+      "check_id": "audio.silence",
+      "severity": "warning",
+      "certainty": "possible",
+      "message": "A segment with all channels silent was measured.",
+      "impact": "Nothing is audible during this time range. It may be intentional.",
+      "location": {
+        "stream_index": 1,
+        "start_s": 6.003,
+        "end_s": 9.0
+      },
+      "evidence": {
+        "method": "ffmpeg.silencedetect",
+        "measured": {
+          "duration_s": 2.997,
+          "closed_at_end_of_stream": false
+        },
+        "artifact_ids": []
+      },
+      "recommendation": "Ask whether the silence is intended. If not, check that the audio clip covers this time range and is not muted, then export to a new file and check again.",
+      "related_ids": []
+    },
+    {
+      "id": "F005",
+      "code": "EXPECTED_MAX_BLACK_EXCEEDED",
+      "check_id": "video.black",
+      "severity": "error",
+      "certainty": "confirmed",
+      "message": "The longest black segment exceeds the declared limit.",
+      "impact": "The file does not meet the stated requirement.",
+      "location": {
+        "stream_index": 0,
+        "start_s": 1.0,
+        "end_s": 3.0
+      },
+      "evidence": {
+        "method": "expectation",
+        "measured": {
+          "expected": 1.0,
+          "actual": 2.0
+        },
+        "artifact_ids": [
+          "A001"
+        ]
+      },
+      "recommendation": "Check the source clip or render step at this time range, then render to a new file.",
+      "related_ids": [
+        "F001"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A001",
+      "type": "frame",
+      "path": "frames/F005.jpg",
+      "time_s": 2.0
+    },
+    {
+      "id": "A002",
+      "type": "frame",
+      "path": "frames/F003.jpg",
+      "time_s": 6.5
+    }
+  ]
+}

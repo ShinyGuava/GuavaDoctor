@@ -1,0 +1,546 @@
+[
+  {
+    "file_name": "media/normal_av.mp4",
+    "sha256": "475ad3a8e730bb3a3b5e77ae79e0c95bc525d86a9286e33c0619866ab3cbec76",
+    "size_bytes": 1124376,
+    "description": "Moving test pattern with a modulated tone; no planted event.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/black_middle.mp4",
+    "sha256": "3c1d771a80c101817cb458846fd5908531da2bc7e1d458b12304d39fc23de988",
+    "size_bytes": 835759,
+    "description": "Black picture for 3 s in the middle.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [
+        {
+          "start_s": 3.0,
+          "end_s": 6.0
+        }
+      ],
+      "freeze": [
+        {
+          "start_s": 3.0,
+          "end_s": 6.0,
+          "inside_black": true
+        }
+      ],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/black_end.mp4",
+    "sha256": "3ccc3f509e3d501ccc35cb3ba066ff262193cee1de954d9c571cfa064efc52f1",
+    "size_bytes": 830353,
+    "description": "Black picture for the last 3 s.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [
+        {
+          "start_s": 7.0,
+          "end_s": 10.0
+        }
+      ],
+      "freeze": [
+        {
+          "start_s": 7.0,
+          "end_s": 10.0,
+          "inside_black": true
+        }
+      ],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/freeze_middle.mp4",
+    "sha256": "633a8f42b071d1fb63072d9fd9bc99aaba7621e308dc11459d95de584cb62988",
+    "size_bytes": 847905,
+    "description": "One frame is held for 3 s in the middle.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [
+        {
+          "start_s": 4.0,
+          "end_s": 7.0,
+          "inside_black": false
+        }
+      ],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/freeze_end.mp4",
+    "sha256": "1303018707ad197940e0cb6894f16d5cbcf1c8c5e24a91df13fd76e8e2e3ff33",
+    "size_bytes": 858481,
+    "description": "One frame is held for the last 3 s.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [
+        {
+          "start_s": 7.0,
+          "end_s": 10.0,
+          "inside_black": false
+        }
+      ],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/static_picture.mp4",
+    "sha256": "5bfd23999dfe7b259af6e27bad83a9a20b223302e96896b7583f14afa28b542c",
+    "size_bytes": 163552,
+    "description": "A still picture for the whole clip, as in a title card.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [
+        {
+          "start_s": 0.0,
+          "end_s": 10.0,
+          "inside_black": false
+        }
+      ],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/silence_middle.mp4",
+    "sha256": "b1b2e4d52facfb76e2e0ac40e1cb64cf93f414b860dd50fe19c24246aa16998a",
+    "size_bytes": 1089789,
+    "description": "Digital silence for 3 s in the middle.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": [
+        {
+          "start_s": 3.0,
+          "end_s": 6.0
+        }
+      ]
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/silence_end.mp4",
+    "sha256": "b4ab41e83b69721c19e853a94624d8adabe705be44ce98cf86a0d5fba916679a",
+    "size_bytes": 1089427,
+    "description": "Digital silence for the last 3 s.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": [
+        {
+          "start_s": 7.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/silence_short.mp4",
+    "sha256": "ac117585a08ec221eb0a852a38463d6314fb4955b1633c80ced16490e1577220",
+    "size_bytes": 1107358,
+    "description": "Silence of 1.5 s, shorter than a typical 2 s default threshold.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": [
+        {
+          "start_s": 4.0,
+          "end_s": 5.5
+        }
+      ]
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/silence_full.mp4",
+    "sha256": "cd8017cf34ebfcfc5a38e109d663d36f6770f1a96a1cd5a0280d06150b676ba8",
+    "size_bytes": 1005145,
+    "description": "An audio stream exists but is silent throughout.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": [
+        {
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/no_audio.mp4",
+    "sha256": "773cff422e5bfbd41ac018456e0c5a8679ee93942eff3d2f95a0a57f2ae0e498",
+    "size_bytes": 996240,
+    "description": "Video without any audio stream.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "absent"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/combined.mp4",
+    "sha256": "ba423763360b2566e0f59c50b52cffc8de573a431ca405ec8e77c8635ca56b3c",
+    "size_bytes": 611136,
+    "description": "Black 1-3 s, held frame 5-8 s and silence 6-9 s in one file.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [
+        {
+          "start_s": 1.0,
+          "end_s": 3.0
+        }
+      ],
+      "freeze": [
+        {
+          "start_s": 1.0,
+          "end_s": 3.0,
+          "inside_black": true
+        },
+        {
+          "start_s": 5.0,
+          "end_s": 8.0,
+          "inside_black": false
+        }
+      ],
+      "silence": [
+        {
+          "start_s": 6.0,
+          "end_s": 9.0
+        }
+      ]
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/wrong_parameters.mp4",
+    "sha256": "be5b23866158c3010775ea87970f26eec43a8a72dd1cc5338b6ec242cc8861af",
+    "size_bytes": 564822,
+    "description": "Delivered as 480x270, 25 fps, 8 s against a different requirement.",
+    "media": {
+      "width": 480,
+      "height": 270,
+      "fps": "25/1",
+      "duration_s": 8.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": {
+      "width": 640,
+      "height": 360,
+      "fps": 30,
+      "duration": 10,
+      "audio": "present"
+    },
+    "violated_requirements": [
+      "duration",
+      "width",
+      "height",
+      "fps"
+    ]
+  },
+  {
+    "file_name": "media/ntsc_rate.mp4",
+    "sha256": "1b55d79b5eb26cb7484acb59a7ea8a7740a9b08e1532c394fa6b7d2a42b86af7",
+    "size_bytes": 1130102,
+    "description": "Frame rate 30000/1001 against a requirement of exactly 30.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30000/1001",
+      "duration_s": 10.01,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": {
+      "fps": 30
+    },
+    "violated_requirements": [
+      "fps"
+    ]
+  },
+  {
+    "file_name": "media/rotated.mp4",
+    "sha256": "6c81f974b19713b8e2836c8c91da5c8fe7a177e276ca391f2de655fb634d8d80",
+    "size_bytes": 1124376,
+    "description": "Coded 640x360 with a 90 degree display matrix; displayed as 360x640.",
+    "media": {
+      "width": 360,
+      "height": 640,
+      "fps": "30/1",
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": {
+      "width": 360,
+      "height": 640
+    },
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/truncated.mp4",
+    "sha256": "e5fd149d5c336d27ce0ff3700254d513099792154ed6b60b89029a9c085eb230",
+    "size_bytes": 674625,
+    "description": "Index at the start, then cut to 60 % of its bytes.",
+    "media": {
+      "width": 640,
+      "height": 360,
+      "fps": "30/1",
+      "duration_s": null,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": []
+    },
+    "audio_reference": null,
+    "damaged": true,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/tone_minus23.wav",
+    "sha256": "34d9b74bf142a34bf92791580fd3ea068e1d1fd07290cb5042063ebc39585d78",
+    "size_bytes": 1920044,
+    "description": "997 Hz stereo sine with a peak of -23 dBFS.",
+    "media": {
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": []
+    },
+    "audio_reference": {
+      "integrated_lufs": -23.0,
+      "sample_peak_dbfs": -23.0,
+      "true_peak_dbtp": -23.0
+    },
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/tone_minus6.wav",
+    "sha256": "b26d92680dbda996b304113de171ffb2e21eb440948710f5bd95eb1ddb935dff",
+    "size_bytes": 1920044,
+    "description": "997 Hz stereo sine with a peak of -6 dBFS.",
+    "media": {
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": []
+    },
+    "audio_reference": {
+      "integrated_lufs": -6.0,
+      "sample_peak_dbfs": -6.0,
+      "true_peak_dbtp": -6.0
+    },
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/tone_intersample_peak.wav",
+    "sha256": "ee1ff3c9a09d3d3b289f32fbae4f4aca0b6143b6abbef0e5c3c03a55f8210f05",
+    "size_bytes": 1920044,
+    "description": "12 kHz sine sampled at 45 degrees; the true peak is 3.01 dB above the sample peak.",
+    "media": {
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": []
+    },
+    "audio_reference": {
+      "integrated_lufs": null,
+      "sample_peak_dbfs": -9.03,
+      "true_peak_dbtp": -6.02
+    },
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  },
+  {
+    "file_name": "media/audio_silence_middle.wav",
+    "sha256": "f19484966434956908889b02cd34275d55452b0abc5ef9b9a0cd25132048e3ac",
+    "size_bytes": 1920044,
+    "description": "Audio-only file with 3 s of digital silence.",
+    "media": {
+      "duration_s": 10.0,
+      "audio": "present"
+    },
+    "segments": {
+      "black": [],
+      "freeze": [],
+      "silence": [
+        {
+          "start_s": 3.0,
+          "end_s": 6.0
+        }
+      ]
+    },
+    "audio_reference": null,
+    "damaged": false,
+    "requirements": null,
+    "violated_requirements": []
+  }
+]
