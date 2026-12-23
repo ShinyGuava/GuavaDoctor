@@ -104,4 +104,20 @@ The files contain no people, speech, music, third-party footage or personal data
 
 Media and annotations: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `generate_dataset.py`: Apache-2.0.
 
-> ShinyGuava (2026). GuavaDoctor Media Diagnostics Dataset. https://shinyguava.com/
+To cite the dataset:
+
+> ShinyGuava (2026). GuavaDoctor Media Diagnostics Dataset. Hugging Face. https://huggingface.co/datasets/ShinyGuava/GuavaDoctor-Media-Diagnostics
+
+The published evaluation used dataset revision `68742a97fc97be20bfd9767db9a1e1f4a94a02a3`.
+
+## Related resources
+
+- Source code: [GitHub](https://github.com/ShinyGuava/GuavaDoctor)
+- Developer: [ShinyGuava](https://shinyguava.com/)
+- Software, version 0.1.0: ShinyGuava (2026). *GuavaDoctor: local media verification and diagnostics for AI agents*.
+  Zenodo. [https://doi.org/10.5281/zenodo.25551995](https://doi.org/10.5281/zenodo.25551995)
+- Technical report, version 1.0: ShinyGuava (2026). *GuavaDoctor: Requirement-Based Media Verification for AI Agents*.
+  Zenodo. [https://doi.org/10.5281/zenodo.25552284](https://doi.org/10.5281/zenodo.25552284)
+
+These DOIs identify the software and the technical report. The dataset itself has no DOI; cite it by its Hugging Face
+address and revision.
